@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Leads{% endblock %}{% block breadcrumb %}Leads{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">AUDIENCE MANAGEMENT</div><h1>Leads</h1><p>Manage your contacts and keep your audience organized.</p></div></div>
+<div class="content-split">
+<div class="panel form-panel"><div class="panel-heading"><div><h3>Add a lead</h3><p>Capture a new contact</p></div><span class="stat-icon blue">＋</span></div>
+<form method="post" class="stack-form">
+<label>Full name<input name="name" required placeholder="e.g. Alex Morgan"></label>
+<label>Email address<input type="email" name="email" required placeholder="alex@company.com"></label>
+<label>Company<input name="company" placeholder="Company name"></label>
+<label>Interest<select name="interest"><option>General</option><option>Technology</option><option>Education</option><option>Design</option><option>Marketing</option><option>Finance</option></select></label>
+<label>Lead status<select name="status"><option>New</option><option>Qualified</option><option>Customer</option></select></label>
+<button class="btn primary full">Add lead</button>
+<p class="form-note">New leads are added as subscribed contacts. Only add people who opted in.</p>
+</form></div>
+<div class="panel leads-panel"><div class="panel-heading"><div><h3>All contacts</h3><p>{{ leads|length }} contact(s) shown</p></div><form class="search-form"><input name="q" value="{{ search }}" placeholder="Search leads…"><button class="btn secondary">Search</button></form></div>
+<div class="table-scroll"><table><thead><tr><th>CONTACT</th><th>INTEREST</th><th>STATUS</th><th>SUBSCRIPTION</th><th>ACTIONS</th></tr></thead><tbody>
+{% for l in leads %}<tr><td><div class="contact-cell"><div class="mini-avatar">{{ l.name[:1]|upper }}</div><div><b>{{ l.name }}</b><small>{{ l.email }}</small><small>{{ l.company }}</small></div></div></td><td>{{ l.interest }}</td><td><span class="status-badge {{ l.status|lower }}">{{ l.status }}</span></td><td><span class="status-badge {{ 'sent' if l.subscribed else 'draft' }}">{{ 'Subscribed' if l.subscribed else 'Unsubscribed' }}</span></td><td><div class="actions"><button class="icon-btn" title="Edit" onclick="openEdit({{ l.id }},{{ l.name|tojson }},{{ l.company|tojson }},{{ l.interest|tojson }},{{ l.status|tojson }})">✎</button><form method="post" action="{{ url_for('delete_lead',lead_id=l.id) }}" onsubmit="return confirm('Delete this lead?')"><button class="icon-btn danger" title="Delete">×</button></form></div></td></tr>
+{% else %}<tr><td colspan="5" class="empty-state">No leads found. Add your first contact.</td></tr>{% endfor %}
+</tbody></table></div></div></div>
+<div class="modal-backdrop" id="editModal"><div class="modal"><div class="panel-heading"><h3>Edit lead</h3><button class="icon-btn" onclick="closeEdit()">×</button></div><form id="editForm" method="post" class="stack-form">
+<label>Name<input id="editName" name="name" required></label><label>Company<input id="editCompany" name="company"></label>
+<label>Interest<select id="editInterest" name="interest"><option>General</option><option>Technology</option><option>Education</option><option>Design</option><option>Marketing</option><option>Finance</option></select></label>
+<label>Status<select id="editStatus" name="status"><option>New</option><option>Qualified</option><option>Customer</option></select></label><button class="btn primary full">Save changes</button></form></div></div>
+{% endblock %}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MarketingFlow{% endblock %} · MarketingFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">M</span><span>market<span class="brand-light">flow</span></span></a>
+    <div class="workspace-label">WORKSPACE</div>
+    <nav>
+      <a class="nav-link {% if request.endpoint=='dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>▦</span> Overview</a>
+      <a class="nav-link {% if request.endpoint in ['leads','update_lead'] %}active{% endif %}" href="{{ url_for('leads') }}"><span>♙</span> Leads</a>
+      <a class="nav-link {% if request.endpoint in ['campaigns','new_campaign'] %}active{% endif %}" href="{{ url_for('campaigns') }}"><span>✉</span> Campaigns</a>
+      <a class="nav-link {% if request.endpoint=='segments' %}active{% endif %}" href="{{ url_for('segments') }}"><span>◇</span> Segments</a>
+      <a class="nav-link {% if request.endpoint=='automations' %}active{% endif %}" href="{{ url_for('automations') }}"><span>⤳</span> Automations</a>
+      <a class="nav-link {% if request.endpoint=='analytics' %}active{% endif %}" href="{{ url_for('analytics') }}"><span>▥</span> Analytics</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-icon">?</div><b>Need a hand?</b><p>Check the README for setup and SMTP configuration.</p><a href="{{ url_for('static', filename='../README.md') }}" onclick="return false;">Project guide ↗</a></div>
+      <div class="profile"><div class="avatar">MF</div><div><b>Workspace Admin</b><small>Local demo workspace</small></div><span class="dots">•••</span></div>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> {% block breadcrumb %}Overview{% endblock %}</div><div class="top-actions"><span class="status-dot"></span><span class="top-status">System operational</span><div class="top-avatar">MF</div></div></header>
+    <section class="page-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="flash-stack">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}<button onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+    <footer class="footer">© {{ current_year }} MarketFlow · Local marketing workspace</footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

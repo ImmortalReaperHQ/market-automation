@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}New campaign{% endblock %}{% block breadcrumb %}Campaigns / New{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">EMAIL MARKETING</div><h1>Create campaign</h1><p>Write your message and choose the audience.</p></div><a class="btn secondary" href="{{ url_for('campaigns') }}">← Back</a></div>
+<div class="panel campaign-editor"><form method="post" class="stack-form">
+<label>Campaign name<input name="name" required placeholder="e.g. December product update"></label>
+<label>Email subject<input name="subject" required placeholder="What's the subject line?"></label>
+<label>Audience segment<select name="segment"><option>All subscribed</option>{% for s in segments %}<option>{{ s }}</option>{% endfor %}</select></label>
+<label>Email message<textarea name="body" rows="9" required placeholder="Write a clear, useful message for your audience…"></textarea></label>
+<div class="editor-footer"><span class="form-note">A unique unsubscribe link is appended to every delivered email.</span><button class="btn primary">Save as draft</button></div>
+</form></div>
+{% endblock %}

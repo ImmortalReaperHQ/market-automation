@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Campaigns{% endblock %}{% block breadcrumb %}Campaigns{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">EMAIL MARKETING</div><h1>Campaigns</h1><p>Create targeted messages and reach the right audience.</p></div><a class="btn primary" href="{{ url_for('new_campaign') }}">＋ New campaign</a></div>
+<div class="panel table-panel"><div class="panel-heading"><div><h3>All campaigns</h3><p>Your campaign library</p></div><span class="pill">{{ campaigns|length }} total</span></div><div class="table-scroll"><table><thead><tr><th>CAMPAIGN</th><th>SEGMENT</th><th>STATUS</th><th>SENT</th><th>CREATED</th><th>ACTIONS</th></tr></thead><tbody>
+{% for c in campaigns %}<tr><td><b>{{ c.name }}</b><small class="sub-cell">{{ c.subject }}</small></td><td>{{ c.segment }}</td><td><span class="status-badge {{ c.status|lower }}">{{ c.status }}</span></td><td>{{ c.sent_count }}</td><td>{{ c.created_at[:10] }}</td><td><div class="actions">{% if c.status!='Sent' %}<form method="post" action="{{ url_for('send_campaign',campaign_id=c.id) }}" onsubmit="return confirm('Send this campaign to all subscribed contacts in this segment?')"><button class="btn small secondary">Send</button></form>{% endif %}<form method="post" action="{{ url_for('delete_campaign',campaign_id=c.id) }}" onsubmit="return confirm('Delete this campaign?')"><button class="icon-btn danger">×</button></form></div></td></tr>
+{% else %}<tr><td colspan="6" class="empty-state">No campaigns yet. Create your first campaign.</td></tr>{% endfor %}
+</tbody></table></div></div>
+<div class="notice"><b>Before sending:</b> Configure SMTP credentials and make sure every recipient has opted in. Campaign sends are real emails when SMTP is configured.</div>
+{% endblock %}
